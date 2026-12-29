@@ -18,6 +18,7 @@ export interface TestInfo {
   question: string;
   about: string;
   notice: string;
+  steps?: string[];
   name: string;
   description: string;
   url: string;

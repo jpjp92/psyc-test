@@ -28,6 +28,11 @@ const TestCard = ({ testId, detail }: { testId: TestId; detail?: { title: string
       <div className="break-keep">
         <h4 className="font-bold text-lg text-[#0b57d0] dark:text-[#a8c7fa]">{test.name}</h4>
         <p className="text-sm mt-1 leading-relaxed">{test.about}</p>
+        {test.steps && (
+          <ol className="list-decimal pl-5 mt-2 space-y-1 text-sm leading-relaxed">
+            {test.steps.map(step => <li key={step}>{step}</li>)}
+          </ol>
+        )}
         <p className="text-sm mt-2 leading-relaxed text-gray-600 dark:text-gray-400">{test.notice}</p>
       </div>
       <a
