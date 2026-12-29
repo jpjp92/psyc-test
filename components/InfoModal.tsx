@@ -38,12 +38,12 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
               <MessageCircle className="text-[#0b57d0] dark:text-[#a8c7fa] mt-1 shrink-0" size={20} />
               <div className="text-sm text-gray-700 dark:text-gray-300 space-y-3 w-full">
                 <div className="space-y-1.5 font-medium">
-                  <p className="text-gray-700 dark:text-gray-300">"요즘 진로 때문에 너무 고민이야"</p>
-                  <p className="text-[#0b57d0] dark:text-[#a8c7fa]">"ISFJ 성격 특징 알려줘"</p>
-                  <p className="text-[#0b57d0] dark:text-[#a8c7fa]">"음악지능 추천 직업은?"</p>
+                  <p>"내가 뭘 잘하는지 궁금해"</p>
+                  <p>"친구 때문에 속상해"</p>
+                  <p>"폰을 너무 많이 봐"</p>
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400 border-t border-gray-300 dark:border-[#444746]/50 pt-3">
-                  맞춤 <span className="text-[#0b57d0] dark:text-[#a8c7fa] font-semibold">검사 링크</span> 및 <span className="text-[#0b57d0] dark:text-[#a8c7fa] font-semibold">상세 정보</span>를 제공합니다.
+                  맞춤 <span className="text-[#0b57d0] dark:text-[#a8c7fa] font-semibold">검사 링크</span> 및 <span className="text-[#0b57d0] dark:text-[#a8c7fa] font-semibold">검사 소개</span>를 제공합니다.
                 </p>
               </div>
             </div>
@@ -61,10 +61,10 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 dark:bg-green-400"></span> 다중지능 분석
               </div>
               <div className="bg-[#f0f4f9] dark:bg-[#28292a] border border-gray-200 dark:border-[#444746] p-3 rounded-xl flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 dark:bg-orange-400"></span> HTP 그림 심리 검사
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 dark:bg-orange-400"></span> HTP 그림 검사
               </div>
               <div className="bg-[#f0f4f9] dark:bg-[#28292a] border border-gray-200 dark:border-[#444746] p-3 rounded-xl flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400"></span> 스마트폰 과의존 진단
+                <span className="w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400"></span> 스마트폰 과의존 점검
               </div>
             </div>
           </section>
@@ -77,8 +77,8 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
               <div className="flex gap-3 items-start">
                 <Sparkles size={18} className="text-[#0b57d0] dark:text-[#a8c7fa] shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-gray-800 dark:text-gray-200">상세 카드 보기:</strong><br />
-                  궁금한 MBTI 유형(예: ENFP)이나 지능(예: 언어지능)을 입력하면 상세 설명 카드를 보여줍니다.
+                  <strong className="text-gray-800 dark:text-gray-200">고민 말하기:</strong><br />
+                  고민을 적거나 버튼을 고르면 맞는 검사를 알려 드려요.
                 </p>
               </div>
               <div className="flex gap-3 items-start">
@@ -92,7 +92,7 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
                 <ShieldCheck size={18} className="text-gray-500 shrink-0 mt-0.5" />
                 <p>
                   <strong className="text-gray-800 dark:text-gray-200">주의사항:</strong><br />
-                  이 챗봇은 전문적인 의학 진단을 대체하지 않습니다. 마음이 많이 힘들 땐 전문가의 도움을 받으세요.
+                  검사 결과는 참고용이에요. 마음이 많이 힘들 땐 어른에게 말하거나 청소년상담 1388에 연락하세요.
                 </p>
               </div>
             </div>
