@@ -1,8 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Menu, Info, Sparkles, Brain, Lightbulb, Palette, Smartphone, Bot, X, Moon, Sun } from 'lucide-react';
+import { Send, Home, Info, Brain, Lightbulb, Palette, Smartphone, Bot, Moon, Sun } from 'lucide-react';
 import { Message } from './types';
 import ChatMessage from './components/ChatMessage';
-import QuickMenu from './components/QuickMenu';
 import InfoModal from './components/InfoModal';
 // import { sendMessageToGemini } from './services/geminiService'; // Gemini API 비활성화
 import { sendMessageToBot } from './services/ruleBasedService'; // 규칙 기반 챗봇 활성화
@@ -14,11 +13,6 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [isInfoOpen, setIsInfoOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false); // Default to Light Mode
-
-  // Initialize sidebar state based on screen width (SSR safe check)
-  const [isSidebarOpen, setIsSidebarOpen] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
-  );
 
   const lastMessageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -95,68 +89,8 @@ function App() {
     }
   };
 
-  const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
-  };
-
   return (
     <div className="flex h-[100dvh] bg-white dark:bg-[#131314] font-sans text-gray-800 dark:text-gray-200 transition-colors duration-200 overflow-hidden">
-
-      {/* Mobile Sidebar Overlay */}
-      <div
-        className={`fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-sm transition-opacity duration-300 ${isSidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-        onClick={() => setIsSidebarOpen(false)}
-      />
-
-      {/* Sidebar */}
-      <aside
-        className={`
-          fixed lg:static inset-y-0 left-0 z-50 bg-[#f0f4f9] dark:bg-[#1e1f20] border-r border-gray-200 dark:border-[#444746]/50
-          transition-all duration-300 ease-in-out flex flex-col whitespace-nowrap
-          ${isSidebarOpen
-            ? 'translate-x-0 w-72 opacity-100'
-            : '-translate-x-full lg:translate-x-0 lg:w-0 lg:opacity-0 lg:border-r-0 lg:overflow-hidden'
-          }
-        `}
-      >
-        <div className="h-full flex flex-col w-72">
-          {/* Safe area spacer for mobile */}
-          <div className="h-[env(safe-area-inset-top,0px)] lg:hidden" />
-
-          {/* Mobile Sidebar Header with Brand */}
-          <div className="flex items-center justify-between px-5 py-5 lg:hidden border-b border-gray-200 dark:border-[#444746]/30">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#4285f4] to-[#9b72cb] flex items-center justify-center text-white shadow-sm">
-                <Brain size={18} />
-              </div>
-              <span className="font-bold text-gray-800 dark:text-gray-200 tracking-tight">숨 상담소</span>
-            </div>
-            <button
-              onClick={() => setIsSidebarOpen(false)}
-              className="p-2 -mr-1 rounded-full text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-[#333537] hover:text-black dark:hover:text-white transition-all active:scale-90"
-              title="닫기"
-            >
-              <X size={22} />
-            </button>
-          </div>
-
-          {/* Sidebar Content - Reduced top padding for Desktop to move QuickMenu up */}
-          <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar lg:pt-2">
-            {/* Use QuickMenu component but adjusted for this context via its own styles */}
-            <QuickMenu />
-
-            {/* Simplified Tip Section */}
-            <div className="mt-4 px-4 py-3 bg-white dark:bg-[#28292a] rounded-xl border border-gray-200 dark:border-[#444746] text-[#0b57d0] dark:text-[#a8c7fa] text-sm mx-4 shadow-sm dark:shadow-none">
-              <p className="font-semibold mb-1 flex items-center gap-2 text-xs">
-                <Sparkles size={12} /> 이용 팁
-              </p>
-              <p className="opacity-80 text-xs leading-relaxed text-gray-600 dark:text-gray-300 whitespace-normal break-keep">
-                고민을 적으면 맞는 검사를 알려 드려요.
-              </p>
-            </div>
-          </div>
-        </div>
-      </aside>
 
       {/* Main Chat Area */}
       <main className="flex-1 flex flex-col h-full relative bg-white dark:bg-[#131314] overflow-hidden transition-colors duration-200">
@@ -169,11 +103,13 @@ function App() {
           <div className="h-14 lg:h-16 flex items-center justify-between px-4 lg:px-6">
             <div className="flex items-center gap-3">
               <button
-                onClick={toggleSidebar}
+                onClick={() => setMessages([])}
+                disabled={isLoading}
                 className="p-2 -ml-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#333537] hover:text-black dark:hover:text-white transition-colors"
-                title={isSidebarOpen ? "사이드바 접기" : "사이드바 펼치기"}
+                title="처음으로"
+                aria-label="처음으로"
               >
-                <Menu size={24} />
+                <Home size={22} />
               </button>
               <div className="font-medium text-gray-700 dark:text-gray-200">
                 숨 상담소
