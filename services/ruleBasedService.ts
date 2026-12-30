@@ -67,13 +67,13 @@ export const getResponse = (message: string): BotResponse => {
   if (FRIEND.test(text)) return recommend('mbti', '친구 관계가 궁금할 땐 나를 먼저 알아보는 것도 좋아요.');
 
   if (/안녕|반가|하이|hello|ㅎㅇ|누구|뭐\s*하는|도움|심심|검사|테스트/.test(text)) {
-    return { text: '안녕하세요! 어떤 게 궁금한지 아래에서 골라 주세요. 🌲', attachment: { type: 'choices' } };
+    return { text: '안녕하세요! 어떤 게 궁금한지 아래에서 골라 주세요.', attachment: { type: 'choices' } };
   }
   if (/고마|감사|땡큐|thx/.test(text)) {
-    return { text: '도움이 되었다면 기뻐요! 다른 검사도 궁금하면 골라 보세요. 🌿', attachment: { type: 'choices' } };
+    return { text: '도움이 되었다면 기뻐요! 다른 검사도 궁금하면 골라 보세요.', attachment: { type: 'choices' } };
   }
 
-  return { text: '제가 잘 못 알아들었어요. 아래에서 가장 비슷한 것을 골라 주세요. 😊', attachment: { type: 'choices' } };
+  return { text: '제가 잘 못 알아들었어요. 아래에서 가장 비슷한 것을 골라 주세요.', attachment: { type: 'choices' } };
 };
 
 export const sendMessageToBot = async (message: string): Promise<BotResponse> => {
