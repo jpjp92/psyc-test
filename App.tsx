@@ -140,11 +140,11 @@ function App() {
 
           {messages.length === 0 ? (
             /* Welcome Screen (Gemini Style) */
-            <div className="h-full flex flex-col items-center justify-start pt-12 md:justify-center md:pt-0 px-4 pb-20">
-              <div className="w-full max-w-4xl space-y-6 md:space-y-8">
+            <div className="min-h-full flex flex-col items-center justify-center px-4 py-6 md:pb-20">
+              <div className="w-full max-w-3xl space-y-8 md:space-y-10">
 
                 {/* Greeting */}
-                <div className="space-y-1 md:space-y-2">
+                <div className="space-y-3 md:space-y-5">
                   <h2 className="text-3xl md:text-5xl font-semibold tracking-tight">
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4285f4] via-[#9b72cb] to-[#d96570]">
                       반가워요,
@@ -163,10 +163,10 @@ function App() {
                       <button
                         key={test.id}
                         onClick={() => handleSendMessage(test.question)}
-                        className="text-left p-3 md:p-4 rounded-xl bg-[#f0f4f9] dark:bg-[#1e1f20] hover:bg-[#e2e7eb] dark:hover:bg-[#333537] transition-colors min-h-32 md:min-h-36 flex flex-col justify-between gap-3 border border-transparent hover:border-gray-200 dark:hover:border-[#444746]"
+                        className="text-left p-4 rounded-xl bg-[#f0f4f9] dark:bg-[#1e1f20] hover:bg-[#e2e7eb] dark:hover:bg-[#333537] transition-colors min-h-[max(8rem,21dvh)] md:min-h-36 flex flex-col justify-between gap-3 border border-transparent hover:border-gray-200 dark:hover:border-[#444746]"
                       >
-                        <div className="bg-white dark:bg-[#333537] w-10 h-10 rounded-full flex items-center justify-center text-[#0b57d0] dark:text-[#a8c7fa] shadow-sm dark:shadow-none">
-                          <Icon className="w-5 h-5" />
+                        <div className="bg-white dark:bg-[#333537] w-12 h-12 md:w-10 md:h-10 rounded-full flex items-center justify-center text-[#0b57d0] dark:text-[#a8c7fa] shadow-sm dark:shadow-none">
+                          <Icon className="w-6 h-6 md:w-5 md:h-5" />
                         </div>
                         <div className="break-keep">
                           <div className="font-semibold text-[15px] md:text-base leading-snug mb-1">{test.question}</div>
