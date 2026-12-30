@@ -17,7 +17,6 @@ export interface TestInfo {
   id: TestId;
   question: string;
   about: string;
-  notice: string;
   steps?: string[];
   caution?: string;
   name: string;

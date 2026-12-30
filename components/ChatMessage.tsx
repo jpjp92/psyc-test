@@ -33,7 +33,6 @@ const TestCard = ({ testId, detail }: { testId: TestId; detail?: { title: string
             {test.steps.map(step => <li key={step}>{step}</li>)}
           </ol>
         )}
-        <p className="text-sm mt-2 leading-relaxed text-gray-600 dark:text-gray-400">{test.notice}</p>
         {test.caution && (
           <p className="text-sm mt-3 p-3 rounded-xl leading-relaxed bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
             {test.caution}
