@@ -1,12 +1,19 @@
 import React from 'react';
-import { X, HelpCircle, MessageCircle, ExternalLink, ShieldCheck, Sparkles } from 'lucide-react';
+import { X, HelpCircle, MessageCircle, ExternalLink, ShieldCheck, Sparkles, Sun, Moon } from 'lucide-react';
 
 interface InfoModalProps {
   isOpen: boolean;
   onClose: () => void;
+  isDarkMode: boolean;
+  onThemeChange: (isDark: boolean) => void;
 }
 
-const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
+const THEME_OPTIONS = [
+  { label: '라이트', isDark: false, Icon: Sun },
+  { label: '다크', isDark: true, Icon: Moon },
+];
+
+const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose, isDarkMode, onThemeChange }) => {
   if (!isOpen) return null;
 
   return (
@@ -29,6 +36,26 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar">
+
+          <section className="flex items-center justify-between gap-3 whitespace-nowrap">
+            <h3 className="text-sm font-bold text-gray-800 dark:text-gray-200">화면 모드</h3>
+            <div role="group" aria-label="화면 모드" className="flex p-1 rounded-full bg-[#f0f4f9] dark:bg-[#28292a] border border-gray-200 dark:border-[#444746]">
+              {THEME_OPTIONS.map(({ label, isDark, Icon }) => (
+                <button
+                  key={label}
+                  onClick={() => onThemeChange(isDark)}
+                  aria-pressed={isDarkMode === isDark}
+                  className={`flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors ${isDarkMode === isDark
+                    ? 'bg-white dark:bg-[#444746] text-[#0b57d0] dark:text-[#a8c7fa] shadow-sm'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                    }`}
+                >
+                  <Icon size={16} />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </section>
 
           <section>
             <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
