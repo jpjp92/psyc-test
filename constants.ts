@@ -4,7 +4,7 @@ export const PSYCH_TESTS: TestInfo[] = [
   {
     id: 'mbti',
     question: '내 성격이 궁금해',
-    about: "나는 어떤 사람일까요? 친구와 어울리고 결정하는 내 모습을 살펴봐요.",
+    about: "사람을 대하고 결정을 내릴 때 드러나는 나의 성향을 살펴봐요.",
     name: '성격 유형 검사 (MBTI 방식)',
     description: '나의 성격 유형과 강점 파악하기',
     url: 'https://www.16personalities.com/ko/%EB%AC%B4%EB%A3%8C-%EC%84%B1%EA%B2%A9-%EC%9C%A0%ED%98%95-%EA%B2%80%EC%82%AC',
@@ -13,7 +13,7 @@ export const PSYCH_TESTS: TestInfo[] = [
   {
     id: 'multi-iq',
     question: '내가 뭘 잘하는지 궁금해',
-    about: "말, 숫자, 음악, 운동처럼 여러 가지 중에서 내가 잘하는 것을 찾아봐요.",
+    about: "언어, 논리, 음악, 신체 등 여러 지능 중 나의 강점을 찾고 진로를 생각해 봐요.",
     name: '다중지능 검사',
     description: '나의 숨겨진 재능과 잠재력 발견',
     url: 'https://multiiqtest.com/ko',
@@ -22,13 +22,13 @@ export const PSYCH_TESTS: TestInfo[] = [
   {
     id: 'htp',
     question: '요즘 마음이 복잡해',
-    about: "집, 나무, 사람을 그리고 내 마음을 이야기해 봐요.",
+    about: "집, 나무, 사람을 그리며 지금 내 마음을 돌아봐요.",
     steps: [
       '종이와 연필을 준비해요.',
-      '집, 나무, 사람을 한 장에 하나씩 그려요. 못 그려도 괜찮아요.',
-      '어른에게 보여주며 내 그림을 이야기해요.',
+      '집, 나무, 사람을 한 장에 하나씩 그려요. 잘 그리지 않아도 돼요.',
+      '그림을 보며 떠오르는 생각을 적어 봐요.',
     ],
-    caution: "검사 사이트에는 '주의 요함'이 떠요. 이름, 전화번호, 결제 정보는 어른 허락 없이 쓰지 마세요.",
+    caution: "검사 사이트에는 '주의 요함'이 표시돼요. 이름, 전화번호, 결제 정보는 보호자 동의 없이 입력하지 마세요.",
     name: 'HTP 그림 검사',
     description: '그림으로 알아보는 나의 속마음',
     url: 'http://htp-test.com/mini/htp_test01_00.htm',
@@ -37,7 +37,7 @@ export const PSYCH_TESTS: TestInfo[] = [
   {
     id: 'smartphone',
     question: '폰을 너무 많이 보는 것 같아',
-    about: "나는 폰을 얼마나, 어떻게 쓰고 있을까요? 질문에 답하며 돌아봐요.",
+    about: "스마트폰 사용이 공부, 수면, 관계에 영향을 주는지 점검해요.",
     name: '스마트폰 과의존 점검',
     description: '나의 디지털 사용 습관 점검',
     url: 'https://www.1388.go.kr/cco/YTOSP_SC_CPS_87?topicCategory=category4&topic=SS',
