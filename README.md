@@ -2,7 +2,7 @@
 
 고민을 고르거나 적으면 어울리는 심리 검사를 소개해 주는 웹 챗봇입니다. PC와 모바일에서 모두 사용할 수 있습니다.
 
-서비스 주소: https://forestcount.vercel.app
+서비스 주소: https://psyc-cnt.vercel.app
 
 ## 주요 기능
 
