@@ -78,6 +78,17 @@ function App() {
     }
   };
 
+  // 1388은 휴대전화에서 지역번호가 필요해서 바로 걸지 않고 연락처 카드를 보여준다.
+  const showHelpLines = () => {
+    setMessages(prev => [...prev, {
+      id: Date.now().toString(),
+      role: 'model',
+      text: '힘들 때 바로 전화할 수 있는 곳이에요.',
+      timestamp: Date.now(),
+      attachment: { type: 'help' },
+    }]);
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -222,7 +233,7 @@ function App() {
             </div>
             <div className="text-center mt-3">
               <p className="text-xs text-gray-600 dark:text-gray-400 break-keep">
-                검사는 참고용이에요. 힘들 땐 <a href="tel:1388" className="underline font-medium">청소년상담 1388</a>
+                검사는 참고용이에요. 힘들 땐 <button onClick={showHelpLines} className="underline font-medium">청소년상담 1388</button>
               </p>
             </div>
           </div>

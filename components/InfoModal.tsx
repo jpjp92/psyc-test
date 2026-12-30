@@ -119,7 +119,7 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose, isDarkMode, onTh
                 <ShieldCheck size={18} className="text-gray-500 shrink-0 mt-0.5" />
                 <p>
                   <strong className="text-gray-800 dark:text-gray-200">주의사항:</strong><br />
-                  검사 결과는 참고용이에요. 마음이 많이 힘들 땐 어른에게 말하거나 청소년상담 1388에 연락하세요.
+                  검사 결과는 참고용이에요. 마음이 많이 힘들 땐 어른에게 말하거나 청소년상담 1388(휴대전화는 지역번호+1388)에 연락하세요.
                 </p>
               </div>
             </div>

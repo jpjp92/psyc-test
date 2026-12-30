@@ -165,7 +165,29 @@ export const HELP_LINES = [
   { number: '119', name: '구급', description: '다쳤거나 몸이 위험할 때' },
   { number: '109', name: '자살예방 상담전화', description: '죽고 싶은 생각이 들 때' },
   { number: '117', name: '학교폭력 신고센터', description: '괴롭힘, 따돌림을 당할 때' },
-  { number: '1388', name: '청소년상담', description: '휴대전화는 지역번호+1388' },
+  { number: '1388', name: '청소년상담', description: '사는 지역을 누르면 전화가 걸려요. 집 전화는 1388만 눌러요.' },
+];
+
+// 휴대전화에서 1388에 걸려면 지역번호가 필요하다. (성평등가족부 안내: 유선은 1388, 휴대전화는 지역번호+1388)
+export const YOUTH_LINE = '1388';
+export const AREA_CODES = [
+  { region: '서울', code: '02' },
+  { region: '경기', code: '031' },
+  { region: '인천', code: '032' },
+  { region: '강원', code: '033' },
+  { region: '충남', code: '041' },
+  { region: '대전', code: '042' },
+  { region: '충북', code: '043' },
+  { region: '세종', code: '044' },
+  { region: '부산', code: '051' },
+  { region: '울산', code: '052' },
+  { region: '대구', code: '053' },
+  { region: '경북', code: '054' },
+  { region: '경남', code: '055' },
+  { region: '전남', code: '061' },
+  { region: '광주', code: '062' },
+  { region: '전북', code: '063' },
+  { region: '제주', code: '064' },
 ];
 
 export const HTP_DATA = {
