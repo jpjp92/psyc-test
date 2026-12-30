@@ -3,41 +3,24 @@ export interface Message {
   role: 'user' | 'model';
   text: string;
   timestamp: number;
-  attachment?: {
-    type: 'mbti' | 'multi-iq' | 'htp' | 'smartphone' | 'mbti-jobs';
-    data: any[];
-  };
+  attachment?: Attachment;
 }
 
+export type TestId = 'mbti' | 'multi-iq' | 'htp' | 'smartphone';
+
+export type Attachment =
+  | { type: 'test'; testId: TestId; detail?: { title: string; description: string; jobs?: string } }
+  | { type: 'choices' }
+  | { type: 'help' };
+
 export interface TestInfo {
-  id: string;
+  id: TestId;
+  question: string;
+  about: string;
+  steps?: string[];
+  caution?: string;
   name: string;
   description: string;
   url: string;
   icon: string;
-}
-
-export enum ModalType {
-  NONE,
-  INFO,
-}
-
-export interface MbtiInfo {
-  code: string;
-  alias: string;
-  description: string;
-  tags: string[]; // 파싱된 이모지 등을 태그로 활용
-}
-
-export interface MultiIqInfo {
-  name: string;
-  description: string;
-  jobs: string;
-}
-
-export interface MbtiJobInfo {
-  code: string;
-  alias: string;
-  emoji: string;
-  jobs: string[];
 }
