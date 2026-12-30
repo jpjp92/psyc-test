@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, ChevronDown } from 'lucide-react';
+import { Briefcase, Check, ChevronDown, type LucideIcon } from 'lucide-react';
 import { TestId } from '../types';
 import { MBTI_DATA, MBTI_JOBS_DATA, MULTI_IQ_DATA, HTP_DATA, SMARTPHONE_DATA } from '../constants';
 
@@ -12,6 +12,12 @@ const LABELS: Record<TestId, string> = {
 
 const BOX = 'rounded-xl bg-[#f0f4f9] dark:bg-[#28292a] p-4 break-keep';
 const MUTED = 'text-sm leading-relaxed text-gray-600 dark:text-gray-400';
+
+const IconBadge = ({ icon: Icon }: { icon: LucideIcon }) => (
+  <span className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-[#131314] text-[#0b57d0] dark:text-[#a8c7fa]">
+    <Icon size={18} strokeWidth={1.75} />
+  </span>
+);
 
 const Jobs = ({ jobs }: { jobs: string }) => (
   <div className="mt-3 pt-3 border-t border-gray-200 dark:border-[#444746]">
@@ -43,18 +49,17 @@ const Picker = ({ items, selected, onSelect, columns }: {
 
 const MbtiDetails = ({ select }: { select?: string }) => {
   const [type, setType] = useState(select);
-  // "(별명) 이모지: 설명" 형태를 나눈다.
-  const [, alias, emoji, description] = (type && MBTI_DATA[type].match(/\((.*?)\)\s*(.*?):\s*(.*)/)) || [];
+  const info = type ? MBTI_DATA[type] : undefined;
   return (
     <>
       <Picker items={Object.keys(MBTI_DATA)} selected={type} onSelect={setType} columns="grid-cols-4" />
-      {type && (
+      {type && info && (
         <div className={BOX}>
-          <div className="flex items-center justify-between">
-            <p className="font-bold">{type} · {alias}</p>
-            <span>{emoji}</span>
+          <div className="flex items-center gap-3">
+            <IconBadge icon={info.icon} />
+            <p className="font-bold">{type} · {info.alias}</p>
           </div>
-          <p className="text-sm mt-1 leading-relaxed">{description}</p>
+          <p className="text-sm mt-2 leading-relaxed">{info.description}</p>
           <Jobs jobs={MBTI_JOBS_DATA[type]} />
         </div>
       )}
@@ -70,8 +75,11 @@ const MultiIqDetails = ({ select }: { select?: string }) => {
       <Picker items={Object.keys(MULTI_IQ_DATA)} selected={name} onSelect={setName} columns="grid-cols-2" />
       {info && (
         <div className={BOX}>
-          <p className="font-bold">{name}</p>
-          <p className="text-sm mt-1 leading-relaxed">{info.description}</p>
+          <div className="flex items-center gap-3">
+            <IconBadge icon={info.icon} />
+            <p className="font-bold">{name}</p>
+          </div>
+          <p className="text-sm mt-2 leading-relaxed">{info.description}</p>
           <Jobs jobs={info.jobs} />
         </div>
       )}
@@ -79,11 +87,11 @@ const MultiIqDetails = ({ select }: { select?: string }) => {
   );
 };
 
-const GuideItems = ({ items }: { items: { name: string; description: string; emoji: string }[] }) => (
+const GuideItems = ({ items }: { items: { name: string; description: string; icon: LucideIcon }[] }) => (
   <>
     {items.map(item => (
       <div key={item.name} className={`${BOX} flex gap-3`}>
-        <span className="text-xl">{item.emoji}</span>
+        <IconBadge icon={item.icon} />
         <div>
           <p className="font-bold text-sm">{item.name}</p>
           <p className={`${MUTED} mt-0.5`}>{item.description}</p>
@@ -107,7 +115,11 @@ const SmartphoneDetails = () => (
     <div className={BOX}>
       <p className="font-bold text-sm mb-1">건강한 사용 팁</p>
       <ul className={`${MUTED} space-y-1`}>
-        {SMARTPHONE_DATA.tips.map(tip => <li key={tip}>{tip}</li>)}
+        {SMARTPHONE_DATA.tips.map(tip => (
+          <li key={tip} className="flex items-center gap-2">
+            <Check size={16} className="shrink-0 text-[#0b57d0] dark:text-[#a8c7fa]" /> {tip}
+          </li>
+        ))}
       </ul>
     </div>
   </>
