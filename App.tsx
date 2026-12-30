@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Home, Info, Brain, Lightbulb, Palette, Smartphone, Bot, Moon, Sun } from 'lucide-react';
+import { Send, Home, Info, Brain, Lightbulb, Palette, Smartphone, Bot } from 'lucide-react';
 import { Message } from './types';
 import ChatMessage from './components/ChatMessage';
 import InfoModal from './components/InfoModal';
@@ -38,10 +38,6 @@ function App() {
       document.documentElement.classList.remove('dark');
     }
   }, [isDarkMode]);
-
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
-  };
 
   const handleSendMessage = async (text?: string) => {
     const messageText = text || inputValue.trim();
@@ -117,13 +113,6 @@ function App() {
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#333537] transition-colors"
-                title={isDarkMode ? "라이트 모드로 전환" : "다크 모드로 전환"}
-              >
-                {isDarkMode ? <Sun size={22} /> : <Moon size={22} />}
-              </button>
               <button
                 onClick={() => setIsInfoOpen(true)}
                 className="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#333537] transition-colors"
@@ -242,7 +231,12 @@ function App() {
       </main>
 
       {/* Info Modal */}
-      <InfoModal isOpen={isInfoOpen} onClose={() => setIsInfoOpen(false)} />
+      <InfoModal
+        isOpen={isInfoOpen}
+        onClose={() => setIsInfoOpen(false)}
+        isDarkMode={isDarkMode}
+        onThemeChange={setIsDarkMode}
+      />
     </div>
   );
 }
