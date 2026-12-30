@@ -19,6 +19,7 @@ export interface TestInfo {
   about: string;
   notice: string;
   steps?: string[];
+  caution?: string;
   name: string;
   description: string;
   url: string;

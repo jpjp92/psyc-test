@@ -62,10 +62,10 @@ export const getResponse = (message: string): BotResponse => {
     };
   }
 
-  if (SMARTPHONE.test(text)) return recommend('smartphone', '폰을 어떻게 쓰고 있는지 한번 점검해 볼까요?');
-  if (MBTI.test(text)) return recommend('mbti', '내 성격이 궁금하군요! 이 검사를 해보세요.');
-  if (MULTI_IQ.test(text)) return recommend('multi-iq', '내가 뭘 잘하는지 함께 찾아봐요. 이 검사를 추천해요.');
-  if (HTP.test(text)) return recommend('htp', '마음이 복잡할 땐 그림을 그려보는 것도 좋아요.');
+  if (SMARTPHONE.test(text)) return recommend('smartphone', '폰 쓰는 습관을 함께 살펴볼까요?');
+  if (MBTI.test(text)) return recommend('mbti', '내 성격이 궁금하군요! 이 검사를 추천해요.');
+  if (MULTI_IQ.test(text)) return recommend('multi-iq', '좋아요! 내가 잘하는 것을 함께 찾아봐요.');
+  if (HTP.test(text)) return recommend('htp', '마음이 복잡할 땐 그림이 도움이 될 수 있어요.');
   if (FRIEND.test(text)) return recommend('mbti', '친구 관계가 궁금할 땐 나를 먼저 알아보는 것도 좋아요.');
 
   if (/안녕|반가|하이|hello|ㅎㅇ|누구|뭐\s*하는|도움|심심|검사|테스트/.test(text)) {

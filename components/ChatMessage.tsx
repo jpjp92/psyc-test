@@ -34,6 +34,11 @@ const TestCard = ({ testId, detail }: { testId: TestId; detail?: { title: string
           </ol>
         )}
         <p className="text-sm mt-2 leading-relaxed text-gray-600 dark:text-gray-400">{test.notice}</p>
+        {test.caution && (
+          <p className="text-sm mt-3 p-3 rounded-xl leading-relaxed bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+            {test.caution}
+          </p>
+        )}
       </div>
       <a
         href={test.url}
@@ -43,7 +48,7 @@ const TestCard = ({ testId, detail }: { testId: TestId; detail?: { title: string
       >
         검사하러 가기 <ExternalLink size={18} />
       </a>
-      <p className="text-xs text-center text-gray-600 dark:text-gray-400">다른 사이트가 새 창으로 열려요. 보호자와 함께 해보세요.</p>
+      <p className="text-xs text-center text-gray-600 dark:text-gray-400">새 창이 열려요. 어른과 함께 해보세요.</p>
     </div>
   );
 };
