@@ -9,7 +9,7 @@ export interface Message {
 export type TestId = 'mbti' | 'multi-iq' | 'htp' | 'smartphone';
 
 export type Attachment =
-  | { type: 'test'; testId: TestId; detail?: { title: string; description: string; jobs?: string } }
+  | { type: 'test'; testId: TestId; select?: string }
   | { type: 'choices' }
   | { type: 'help' };
 
