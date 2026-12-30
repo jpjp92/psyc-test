@@ -28,7 +28,7 @@ const TestCard = ({ testId, select }: { testId: TestId; select?: string }) => {
           </ol>
         )}
         {test.caution && (
-          <p className="text-sm mt-3 p-3 rounded-xl leading-relaxed whitespace-pre-line bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="hidden md:block text-sm mt-3 p-3 rounded-xl leading-relaxed whitespace-pre-line bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
             {test.caution}
           </p>
         )}
