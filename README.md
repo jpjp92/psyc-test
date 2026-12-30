@@ -7,7 +7,7 @@ Google Gemini 스타일의 깔끔한 라이트/다크 UI를 제공하며, PC와 
 
 - **💬 심리 상담 챗봇**: 규칙 기반(Rule-based) 엔진을 통해 빠르고 비용 없이 즉각적인 답변을 제공합니다.
 - **🧠 심리 검사 추천**:
-  - **성격 유형 검사 (MBTI 방식)**: 성격과 강점 파악
+  - **성격 검사 (MBTI 방식)**: 성격과 강점 파악
   - **다중지능 검사**: 잠재된 재능 발견
   - **HTP 그림 검사**: 무의식적 심리 상태 확인
   - **스마트폰 과의존 점검**: 디지털 습관 점검
@@ -101,7 +101,7 @@ Google Gemini 스타일의 깔끔한 라이트/다크 UI를 제공하며, PC와 
 
 ```
 /
-├── components/      # ChatMessage, InfoModal 등 UI 컴포넌트
+├── components/      # ChatMessage, TestDetails, InfoModal 등 UI 컴포넌트
 ├── services/        # 챗봇 로직 (ruleBasedService.ts)
 ├── types/           # TypeScript 인터페이스 정의
 ├── App.tsx          # 메인 앱 컴포넌트

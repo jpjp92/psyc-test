@@ -1,4 +1,4 @@
-import { MBTI_DATA, MULTI_IQ_DATA } from '../constants';
+import { MBTI_DATA } from '../constants';
 import { Attachment, TestId } from '../types';
 
 export type BotResponse = {
@@ -45,27 +45,25 @@ export const getResponse = (message: string): BotResponse => {
 
   const type = text.match(/(?<![a-z])[ei][ns][tf][jp](?![a-z])/)?.[0].toUpperCase();
   if (type && MBTI_DATA[type]) {
-    const [, alias, description] = MBTI_DATA[type].match(/\((.*?)\)\s*(.*)/) ?? ['', '', MBTI_DATA[type]];
     return {
       text: `**${type}** 유형 이야기예요. 아직 검사를 안 해봤다면 직접 해보세요!`,
-      attachment: { type: 'test', testId: 'mbti', detail: { title: `${type} ${alias}`, description } },
+      attachment: { type: 'test', testId: 'mbti', select: type },
     };
   }
 
   const compact = text.replace(/\s/g, '');
   const intelligence = INTELLIGENCE_ALIASES.find(([pattern]) => pattern.test(compact))?.[1];
   if (intelligence) {
-    const { description, jobs } = MULTI_IQ_DATA[intelligence];
     return {
       text: `**${intelligence}** 이야기예요. 나는 어떤 쪽이 강한지 검사해 볼까요?`,
-      attachment: { type: 'test', testId: 'multi-iq', detail: { title: intelligence, description, jobs } },
+      attachment: { type: 'test', testId: 'multi-iq', select: intelligence },
     };
   }
 
   if (SMARTPHONE.test(text)) return recommend('smartphone', '폰 쓰는 습관을 함께 살펴볼까요?');
-  if (MBTI.test(text)) return recommend('mbti', '내 성격이 궁금하군요! 이 검사를 추천해요.');
+  if (MBTI.test(text)) return recommend('mbti', '나의 성격을 함께 알아볼까요?');
   if (MULTI_IQ.test(text)) return recommend('multi-iq', '좋아요! 내가 잘하는 것을 함께 찾아봐요.');
-  if (HTP.test(text)) return recommend('htp', '마음이 복잡할 땐 그림이 도움이 될 수 있어요.');
+  if (HTP.test(text)) return recommend('htp', '그림으로 마음을 정리해 볼까요?');
   if (FRIEND.test(text)) return recommend('mbti', '친구 관계가 궁금할 땐 나를 먼저 알아보는 것도 좋아요.');
 
   if (/안녕|반가|하이|hello|ㅎㅇ|누구|뭐\s*하는|도움|심심|검사|테스트/.test(text)) {

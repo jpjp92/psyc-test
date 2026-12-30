@@ -1,6 +1,7 @@
 import React from 'react';
 import { User, Bot, ExternalLink, Phone } from 'lucide-react';
 import { Message, TestId } from '../types';
+import TestDetails from './TestDetails';
 import { PSYCH_TESTS, HELP_LINES } from '../constants';
 
 interface ChatMessageProps {
@@ -8,23 +9,16 @@ interface ChatMessageProps {
   onAsk: (text: string) => void;
 }
 
-const CARD = 'w-full max-w-xl bg-white dark:bg-[#1e1f20] border border-gray-200 dark:border-[#444746] rounded-2xl p-5 shadow-sm';
+const CARD = 'w-full max-w-xl bg-white dark:bg-[#1e1f20] border border-gray-200 dark:border-[#444746] rounded-2xl p-4 md:p-5 shadow-sm';
 
 // 봇 메시지의 **굵게** 표시만 처리한다.
 const renderText = (text: string) =>
   text.split(/\*\*(.*?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 
-const TestCard = ({ testId, detail }: { testId: TestId; detail?: { title: string; description: string; jobs?: string } }) => {
+const TestCard = ({ testId, select }: { testId: TestId; select?: string }) => {
   const test = PSYCH_TESTS.find(t => t.id === testId)!;
   return (
     <div className={`${CARD} space-y-3`}>
-      {detail && (
-        <div className="rounded-xl bg-[#f0f4f9] dark:bg-[#131314] p-4 break-keep">
-          <p className="font-bold text-base">{detail.title}</p>
-          <p className="text-sm mt-1">{detail.description}</p>
-          {detail.jobs && <p className="text-sm mt-2 text-gray-600 dark:text-gray-400">관련 있는 일: {detail.jobs}</p>}
-        </div>
-      )}
       <div className="break-keep">
         <h4 className="font-bold text-lg text-[#0b57d0] dark:text-[#a8c7fa]">{test.name}</h4>
         <p className="text-sm mt-1 leading-relaxed">{test.about}</p>
@@ -34,7 +28,7 @@ const TestCard = ({ testId, detail }: { testId: TestId; detail?: { title: string
           </ol>
         )}
         {test.caution && (
-          <p className="text-sm mt-3 p-3 rounded-xl leading-relaxed bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+          <p className="text-sm mt-3 p-3 rounded-xl leading-relaxed whitespace-pre-line bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
             {test.caution}
           </p>
         )}
@@ -48,6 +42,7 @@ const TestCard = ({ testId, detail }: { testId: TestId; detail?: { title: string
         검사하러 가기 <ExternalLink size={18} />
       </a>
       <p className="text-xs text-center text-gray-600 dark:text-gray-400">새 창이 열려요.</p>
+      <TestDetails testId={testId} select={select} />
     </div>
   );
 };
@@ -76,8 +71,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, onAsk }) => {
       </div>
 
       {attachment && (
-        <div className="pl-11 w-full">
-          {attachment.type === 'test' && <TestCard testId={attachment.testId} detail={attachment.detail} />}
+        <div className="md:pl-11 w-full">
+          {attachment.type === 'test' && <TestCard testId={attachment.testId} select={attachment.select} />}
 
           {attachment.type === 'choices' && (
             <div className="flex flex-col items-start gap-2">
