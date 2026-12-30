@@ -47,7 +47,7 @@ const TestCard = ({ testId, detail }: { testId: TestId; detail?: { title: string
       >
         검사하러 가기 <ExternalLink size={18} />
       </a>
-      <p className="text-xs text-center text-gray-600 dark:text-gray-400">새 창이 열려요. 어른과 함께 해보세요.</p>
+      <p className="text-xs text-center text-gray-600 dark:text-gray-400">새 창이 열려요.</p>
     </div>
   );
 };
