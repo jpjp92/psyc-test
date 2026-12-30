@@ -2,7 +2,7 @@ import React from 'react';
 import { User, Bot, ExternalLink, Phone } from 'lucide-react';
 import { Message, TestId } from '../types';
 import TestDetails from './TestDetails';
-import { PSYCH_TESTS, HELP_LINES } from '../constants';
+import { PSYCH_TESTS, HELP_LINES, YOUTH_LINE, AREA_CODES } from '../constants';
 
 interface ChatMessageProps {
   message: Message;
@@ -46,6 +46,17 @@ const TestCard = ({ testId, select }: { testId: TestId; select?: string }) => {
     </div>
   );
 };
+
+const HelpLine = ({ number, name, description }: (typeof HELP_LINES)[number]) => (
+  <>
+    <Phone size={18} className="shrink-0 text-[#0b57d0] dark:text-[#a8c7fa]" />
+    <span className="w-12 shrink-0 font-bold text-lg">{number}</span>
+    <span className="break-keep">
+      <span className="block font-bold text-sm">{name}</span>
+      <span className="block text-xs text-gray-600 dark:text-gray-400">{description}</span>
+    </span>
+  </>
+);
 
 const ChatMessage: React.FC<ChatMessageProps> = ({ message, onAsk }) => {
   const isUser = message.role === 'user';
@@ -91,15 +102,26 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message, onAsk }) => {
           {attachment.type === 'help' && (
             <ul className={`${CARD} space-y-2`}>
               {HELP_LINES.map(line => (
-                <li key={line.number}>
-                  <a href={`tel:${line.number}`} className="flex items-center gap-3 p-3 rounded-xl bg-[#f0f4f9] dark:bg-[#28292a]">
-                    <Phone size={18} className="shrink-0 text-[#0b57d0] dark:text-[#a8c7fa]" />
-                    <span className="w-12 shrink-0 font-bold text-lg">{line.number}</span>
-                    <span className="break-keep">
-                      <span className="block font-bold text-sm">{line.name}</span>
-                      <span className="block text-xs text-gray-600 dark:text-gray-400">{line.description}</span>
-                    </span>
-                  </a>
+                <li key={line.number} className="rounded-xl bg-[#f0f4f9] dark:bg-[#28292a]">
+                  {line.number === YOUTH_LINE ? (
+                    <>
+                      <div className="flex items-center gap-3 p-3"><HelpLine {...line} /></div>
+                      <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 px-3 pb-3">
+                        {AREA_CODES.map(({ region, code }) => (
+                          <a
+                            key={code}
+                            href={`tel:${code}${YOUTH_LINE}`}
+                            aria-label={`${region} 청소년상담 ${code}-${YOUTH_LINE} 전화 걸기`}
+                            className="py-2.5 rounded-lg text-center text-sm font-medium bg-white dark:bg-[#1e1f20] border border-gray-200 dark:border-[#444746]"
+                          >
+                            {region}
+                          </a>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <a href={`tel:${line.number}`} className="flex items-center gap-3 p-3"><HelpLine {...line} /></a>
+                  )}
                 </li>
               ))}
             </ul>
